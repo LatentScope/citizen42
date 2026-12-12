@@ -1,0 +1,15 @@
+= Engineering guide
+
+From the checkout root, run `make check` with GNU Make and uv (CI uses 0.11.15). This selects Python 3.12, synchronises the development environment against `uv.lock`, then checks code and runs the offline suite. The first install needs network access. Linux uses CPU builds of PyTorch.
+
+== Changing dependencies
+
+Edit `pyproject.toml` first. Use `uv lock --python 3.12` to refresh the lock, or add `--upgrade-package NAME` for a deliberate upgrade. Review sources and transitive changes together, run `make check` and include the manifest and lock in the same review. Never edit hashes manually.
+
+== Local operation
+
+Run `make serve` from the checkout. Open the link:../web/README.adoc[local interface] on loopback. Stop with Ctrl-C. The first inference may fetch weights; keep prompts synthetic. The web assets and analysis scripts belong to the checkout, not the Python wheel.
+
+Use `make verify CAPTURE=artifacts/example.npz` after recording a trusted link:integrity.adoc[checksum]. Do not replace the reference to make a failed verification pass.
+
+See link:testing.adoc[testing] and link:../SECURITY.adoc[security reporting].

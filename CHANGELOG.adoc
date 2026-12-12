@@ -1,0 +1,10 @@
+= Changelog
+
+== Unreleased
+
+* Reproduce the Python 3.12 development environment with `uv.lock`. Linux installs use CPU builds of PyTorch.
+* Run lint, type checks and synthetic tests without downloading GPT-2 weights. Run the pretrained model separately.
+* Validate capture archives and manifests together. Record checksums only for trusted pairs; existing captures can still be read without them.
+* Review dependency updates and report reproducible defects or research proposals using the new templates.
+
+See link:docs/releases.adoc[release checks].

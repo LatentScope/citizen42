@@ -1,0 +1,9 @@
+= 0002: Separate offline checks from pretrained inference
+
+*Status:* Proposed for the research preview.
+
+A cached tokenizer can hide an undeclared network dependency. A model download can also fail while the code under review is correct.
+
+Run Ruff, mypy and synthetic tests on every push and pull request. Use a local vocabulary and a small randomly initialised model. Lock Python dependencies with uv and report branch coverage, including analysis subprocesses.
+
+Run pretrained GPT-2 separately through `make integration` or the manual workflow. Require that result for a release candidate: the fast suite alone cannot establish compatibility with actual weights. Record the model revision separately because a Python lockfile does not pin model data.

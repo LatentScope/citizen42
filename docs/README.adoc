@@ -7,3 +7,11 @@ Start with the link:../README.adoc[first experiment]. Open the JSON file beside 
 * link:evidence.adoc[How to report a result]
 * link:adr/0001-capture-format.adoc[Decision: separate arrays and metadata]
 * link:roadmap.adoc[Research roadmap]
+
+== Development
+
+* link:engineering.adoc[Environment and local commands]
+* link:testing.adoc[Offline and integration tests]
+* link:integrity.adoc[Capture integrity]
+* link:releases.adoc[Release checks] and link:../CHANGELOG.adoc[changes]
+* link:adr/0002-engineering-checks.adoc[Decision: separate offline checks from pretrained inference]
