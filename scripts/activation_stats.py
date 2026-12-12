@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from pathlib import Path
 from typing import Any
 
@@ -175,12 +174,16 @@ def main() -> int:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     json_path = args.output_dir / "activation_stats.json"
     md_path = args.output_dir / "activation_stats.md"
-    json_path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    json_path.write_text(
+        json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     write_markdown(result, md_path)
     print(f"Wrote {json_path} and {md_path}")
-    print(f"shape={result['manifest_summary']['num_layers']}x"
-          f"{result['manifest_summary']['seq_len']}x"
-          f"{result['manifest_summary']['hidden_size']}")
+    print(
+        f"shape={result['manifest_summary']['num_layers']}x"
+        f"{result['manifest_summary']['seq_len']}x"
+        f"{result['manifest_summary']['hidden_size']}"
+    )
     return 0
 
 

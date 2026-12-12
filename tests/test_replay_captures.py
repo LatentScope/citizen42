@@ -24,7 +24,12 @@ def examples(sample_dir, monkeypatch):
 
 
 def run(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, text=True)
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *args],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
 
 
 def test_replay_capture_has_no_errors() -> None:
@@ -42,15 +47,20 @@ def test_replay_rejects_token_id_mismatch(tmp_path: Path) -> None:
     shutil.copy(src, dst)
     manifest = json.loads(src.with_suffix(".json").read_text(encoding="utf-8"))
     manifest["token_ids"] = manifest["token_ids"][:-1] + [9999]
-    dst.with_suffix(".json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    dst.with_suffix(".json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
     result = run("replay", "--input", str(dst))
     assert result.returncode != 0
     assert "token ids" in result.stdout
 
 
 def test_compare_shape_mismatch_fails() -> None:
-    result = run("compare", str(CAPTURES / "capture-000000.npz"),
-                 str(CAPTURES / "capture-000001.npz"))
+    result = run(
+        "compare",
+        str(CAPTURES / "capture-000000.npz"),
+        str(CAPTURES / "capture-000001.npz"),
+    )
     assert result.returncode != 0
     assert "shape mismatch" in result.stdout
 
@@ -75,7 +85,9 @@ def test_replay_manifest_fallback_when_npz_has_no_token_ids(tmp_path: Path) -> N
         hidden_states = data["hidden_states"]
     np.savez_compressed(dst, hidden_states=hidden_states)
     manifest = json.loads(src.with_suffix(".json").read_text(encoding="utf-8"))
-    dst.with_suffix(".json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    dst.with_suffix(".json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
     result = run("replay", "--input", str(dst))
     assert result.returncode == 0, result.stderr
     assert "warning" in result.stderr.lower()
@@ -86,12 +98,21 @@ def test_replay_manifest_fallback_when_npz_has_no_token_ids(tmp_path: Path) -> N
 
 def test_export_writes_npz_and_json(tmp_path: Path) -> None:
     out = tmp_path / "export"
-    result = run("export", "--input", str(CAPTURES / "capture-000000.npz"),
-                 "--output-dir", str(out))
+    result = run(
+        "export",
+        "--input",
+        str(CAPTURES / "capture-000000.npz"),
+        "--output-dir",
+        str(out),
+    )
     assert result.returncode == 0, result.stderr
     assert (out / "capture-000000.npz").exists()
     assert (out / "capture-000000.json").exists()
     data = np.load(out / "capture-000000.npz")
     assert data["hidden_states"].shape == (13, 10, 768)
-    assert data["token_ids"].tolist() == json.loads(
-        (out / "capture-000000.json").read_text(encoding="utf-8"))["token_ids"]
+    assert (
+        data["token_ids"].tolist()
+        == json.loads((out / "capture-000000.json").read_text(encoding="utf-8"))[
+            "token_ids"
+        ]
+    )

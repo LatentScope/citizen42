@@ -1,6 +1,5 @@
 """Local capture API. The first request for a model loads its weights."""
 
-
 from __future__ import annotations
 
 import json
@@ -9,16 +8,17 @@ import threading
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
-from .capture import capture, load_capture, save_capture
+from .capture import capture, load_capture, save_capture  # noqa: F401 - preserve api.load_capture
 from .model import load_gpt2
 
 DEFAULT_MODEL = os.environ.get("LATENTSCOPE_MODEL", "openai-community/gpt2")
-DEFAULT_CAPTURE_DIR = Path(os.environ.get("LATENTSCOPE_CAPTURE_DIR", "artifacts/captures"))
+DEFAULT_CAPTURE_DIR = Path(
+    os.environ.get("LATENTSCOPE_CAPTURE_DIR", "artifacts/captures")
+)
 
 
 class CaptureRequest(BaseModel):

@@ -25,7 +25,10 @@ def examples(sample_dir, monkeypatch):
 
 def run(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, str(SCRIPT), *args], capture_output=True, text=True
+        [sys.executable, str(SCRIPT), *args],
+        check=False,
+        capture_output=True,
+        text=True,
     )
 
 
@@ -62,7 +65,9 @@ def test_inspect_rejects_token_id_length_mismatch(tmp_path: Path) -> None:
     shutil.copy(src, dst_npz)
     manifest = json.loads(src.with_suffix(".json").read_text(encoding="utf-8"))
     manifest["token_ids"] = manifest["token_ids"][:-1]
-    dst_npz.with_suffix(".json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    dst_npz.with_suffix(".json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
     result = run("--json", str(dst_npz))
     assert result.returncode != 0
     document = json.loads(result.stdout)
@@ -79,7 +84,9 @@ def test_inspect_rejects_manifest_token_id_value_mismatch(tmp_path: Path) -> Non
     token_ids = list(manifest["token_ids"])
     token_ids[0] = (int(token_ids[0]) + 1) % 100000
     manifest["token_ids"] = token_ids
-    dst_npz.with_suffix(".json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    dst_npz.with_suffix(".json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
     result = run("--json", str(dst_npz))
     assert result.returncode != 0
     document = json.loads(result.stdout)
@@ -95,7 +102,9 @@ def test_inspect_rejects_non_finite_values(tmp_path: Path) -> None:
     states[0, 0, 0] = np.nan
     np.savez_compressed(dst_npz, hidden_states=states, token_ids=data["token_ids"])
     manifest = json.loads(src.with_suffix(".json").read_text(encoding="utf-8"))
-    dst_npz.with_suffix(".json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    dst_npz.with_suffix(".json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
     result = run("--json", str(dst_npz))
     assert result.returncode != 0
     document = json.loads(result.stdout)
@@ -109,7 +118,9 @@ def test_inspect_rejects_manifest_seq_len_mismatch(tmp_path: Path) -> None:
     shutil.copy(src, dst_npz)
     manifest = json.loads(src.with_suffix(".json").read_text(encoding="utf-8"))
     manifest["metadata"]["seq_len"] = 99
-    dst_npz.with_suffix(".json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    dst_npz.with_suffix(".json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
     result = run("--json", str(dst_npz))
     assert result.returncode != 0
     document = json.loads(result.stdout)
@@ -119,8 +130,9 @@ def test_inspect_rejects_manifest_seq_len_mismatch(tmp_path: Path) -> None:
 def test_inspect_missing_manifest_reports_error(tmp_path: Path) -> None:
     dst_npz = tmp_path / "orphan.npz"
     data = np.load(CAPTURES / "capture-000001.npz")
-    np.savez_compressed(dst_npz, hidden_states=data["hidden_states"],
-                        token_ids=data["token_ids"])
+    np.savez_compressed(
+        dst_npz, hidden_states=data["hidden_states"], token_ids=data["token_ids"]
+    )
     result = run("--json", str(dst_npz))
     assert result.returncode != 0
     document = json.loads(result.stdout)

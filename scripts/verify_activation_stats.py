@@ -12,7 +12,6 @@ import argparse
 import json
 import math
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 
@@ -84,7 +83,9 @@ def main() -> int:
             # for ordinary moments and a documented one for effective rank.
             tolerance = 1e-4 if key == "effective_rank" else 1e-6
             if not math.isclose(reported, value, rel_tol=tolerance, abs_tol=1e-9):
-                errors.append(f"layer {i} {key}: reported {reported}, recomputed {value}")
+                errors.append(
+                    f"layer {i} {key}: reported {reported}, recomputed {value}"
+                )
             max_diffs[key] = max(max_diffs.get(key, 0.0), abs(reported - value))
 
     cosines = result.get("consecutive_mean_cosine", [])
@@ -92,8 +93,12 @@ def main() -> int:
     for i in range(1, len(means)):
         expected = cosine(means[i - 1], means[i])
         reported = cosines[i] if i < len(cosines) else None
-        if reported is None or not math.isclose(float(reported), expected, rel_tol=1e-6, abs_tol=1e-9):
-            errors.append(f"consecutive cosine at {i}: reported {reported}, recomputed {expected}")
+        if reported is None or not math.isclose(
+            float(reported), expected, rel_tol=1e-6, abs_tol=1e-9
+        ):
+            errors.append(
+                f"consecutive cosine at {i}: reported {reported}, recomputed {expected}"
+            )
 
     md = args.stats.with_suffix(".md")
     if not md.exists():
