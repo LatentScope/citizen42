@@ -1,0 +1,9 @@
+= Testing guide
+
+`make lint` checks Ruff rules, formatting and package types. `make test` runs synthetic tests and reports statement and branch coverage, including Python subprocesses. Coverage identifies untested paths; it is not evidence that a scientific conclusion is correct.
+
+To check that tests do not depend on cached weights, run `HF_HOME=$(mktemp -d) make test`. The tiny GPT-2 fixture has randomly initialised weights and a local word vocabulary. It tests tensor and token handling, not pretrained predictions.
+
+`make integration` runs the real GPT-2 test. It can download weights. Use `HF_HUB_OFFLINE=1 make integration` for a cache-only check; a missing cache is not a pass. Record the model revision and environment when reporting results.
+
+Pushes and pull requests run the fast checks. The GPT-2 workflow is manual. For a regression, add the smallest synthetic failing input, confirm the failure, fix the implementation and rerun both the focused test and `make check`. Do not attach private manifests or raw tensors.

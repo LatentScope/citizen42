@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -34,7 +33,9 @@ def inspect_capture(npz_path: Path) -> dict[str, Any]:
         token_ids = data["token_ids"]
 
     if hidden_states.ndim != 3:
-        raise ValueError(f"{npz_path.name}: hidden_states must be 3-D, got {hidden_states.shape}")
+        raise ValueError(
+            f"{npz_path.name}: hidden_states must be 3-D, got {hidden_states.shape}"
+        )
     layers, seq_len, hidden_size = hidden_states.shape
     if token_ids.shape[0] != seq_len:
         raise ValueError(
@@ -94,17 +95,15 @@ def inspect_capture(npz_path: Path) -> dict[str, Any]:
 
 def summarize(documents: list[dict[str, Any]]) -> dict[str, Any]:
     failed = [doc["capture"] for doc in documents if doc["errors"]]
-    shapes = {
-        tuple(doc["shape"])
-        for doc in documents
-        if doc["shape"] is not None
-    }
+    shapes = {tuple(doc["shape"]) for doc in documents if doc["shape"] is not None}
     return {
         "captures_inspected": len(documents),
         "captures_ok": len(documents) - len(failed),
         "failed": failed,
         "shapes": [list(shape) for shape in sorted(shapes)],
-        "models": sorted({str(doc["model_name"]) for doc in documents if doc["model_name"]}),
+        "models": sorted(
+            {str(doc["model_name"]) for doc in documents if doc["model_name"]}
+        ),
     }
 
 
@@ -133,9 +132,20 @@ def main(argv: list[str] | None = None) -> int:
 
     if not npz_paths:
         if args.json:
-            print(json.dumps({"captures": [], "summary": {"captures_inspected": 0,
-                                                      "captures_ok": 0, "failed": [],
-                                                      "shapes": [], "models": []}}))
+            print(
+                json.dumps(
+                    {
+                        "captures": [],
+                        "summary": {
+                            "captures_inspected": 0,
+                            "captures_ok": 0,
+                            "failed": [],
+                            "shapes": [],
+                            "models": [],
+                        },
+                    }
+                )
+            )
         else:
             print("no captures found", file=sys.stderr)
         return 2

@@ -4,18 +4,19 @@ The tiny model is a GPT2LMHeadModel, so the LM head exists; logits are asserted
 against a separate recompute of the final position so the test checks the model
 path, not just that an array is present.
 """
+
 import json
 
 import numpy as np
 import pytest
 import torch
-from transformers import GPT2Config, GPT2LMHeadModel, GPT2TokenizerFast
+from transformers import GPT2Config, GPT2LMHeadModel
 
 from latentscope.capture import capture, load_capture, save_capture
 
 
 @pytest.fixture(scope="module")
-def tiny_model_and_tokenizer():
+def tiny_model_and_tokenizer(local_tokenizer):
     config = GPT2Config(
         vocab_size=50257,
         n_positions=32,
@@ -25,8 +26,7 @@ def tiny_model_and_tokenizer():
         n_inner=64,
     )
     model = GPT2LMHeadModel(config).eval()
-    tokenizer = GPT2TokenizerFast.from_pretrained("openai-community/gpt2")
-    return model, tokenizer
+    return model, local_tokenizer
 
 
 def test_capture_without_logits_has_no_logits(tiny_model_and_tokenizer):

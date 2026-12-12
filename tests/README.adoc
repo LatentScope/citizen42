@@ -1,6 +1,6 @@
 = Verification
 
-Run from the repository root after installing the development dependencies.
+See link:../docs/testing.adoc[the testing guide] for Make targets. Run from the repository root after installing the development dependencies.
 
 [source,shell]
 ----

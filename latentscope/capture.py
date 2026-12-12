@@ -6,12 +6,13 @@ prompt, and ``with_logits`` adds final-position logits without recomputing the
 residual stream. A true paired-capture API (two prompts and two tensors) is a
 separate task; do not describe a single capture as a pair.
 """
+
 from __future__ import annotations
 
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
 
 import numpy as np
 import torch
@@ -55,8 +56,9 @@ def capture(
     with torch.no_grad():
         outputs = model(input_ids=input_ids, output_hidden_states=True)
 
-    hidden_states = torch.stack(outputs.hidden_states, dim=0)
-    hidden_states = hidden_states.squeeze(1).float().cpu().numpy()
+    hidden_states = (
+        torch.stack(outputs.hidden_states, dim=0).squeeze(1).float().cpu().numpy()
+    )
 
     ids = input_ids[0].tolist()
     tokens = tokenizer.convert_ids_to_tokens(ids)
@@ -69,9 +71,11 @@ def capture(
         logits_arr = outputs.logits[0, -1].float().cpu().numpy()
         next_ids = [int(np.argmax(logits_arr))]
 
-    model_name = getattr(model, "name_or_path", None) or getattr(
-        model.config, "_name_or_path", None
-    ) or "model"
+    model_name = (
+        getattr(model, "name_or_path", None)
+        or getattr(model.config, "_name_or_path", None)
+        or "model"
+    )
     metadata = {
         "model_name": model_name,
         "num_layers": int(hidden_states.shape[0]),
@@ -94,11 +98,17 @@ def capture(
     )
 
 
+class _CaptureArrays(TypedDict, total=False):
+    hidden_states: np.ndarray
+    token_ids: np.ndarray
+    logits: np.ndarray
+
+
 def save_capture(result: Capture, path: str | Path) -> None:
     """Save hidden states, optional logits and a JSON manifest next to ``path``."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    arrays: dict[str, np.ndarray] = {
+    arrays: _CaptureArrays = {
         "hidden_states": result.hidden_states,
         "token_ids": np.asarray(result.token_ids),
     }

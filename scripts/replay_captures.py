@@ -5,8 +5,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
-import shutil
 import sys
 from pathlib import Path
 
@@ -76,7 +74,12 @@ def export(a: Path, out: Path) -> dict:
     hidden, manifest = _load(a)
     errors = _check_manifest(manifest, hidden)
     if errors:
-        return {"exported_to": None, "shape": list(hidden.shape), "files": [], "errors": errors}
+        return {
+            "exported_to": None,
+            "shape": list(hidden.shape),
+            "files": [],
+            "errors": errors,
+        }
     out.mkdir(parents=True, exist_ok=True)
     ids = _token_ids(a, manifest)
     np.savez_compressed(out / f"{a.stem}.npz", hidden_states=hidden, token_ids=ids)
@@ -84,16 +87,24 @@ def export(a: Path, out: Path) -> dict:
     export_manifest["sha256"] = hashlib.sha256(a.read_bytes()).hexdigest()
     export_manifest["replayed_shape"] = list(hidden.shape)
     (out / f"{a.stem}.json").write_text(
-        json.dumps(export_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return {"exported_to": str(out), "shape": list(hidden.shape),
-            "files": [f"{a.stem}.npz", f"{a.stem}.json"], "errors": []}
+        json.dumps(export_manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "exported_to": str(out),
+        "shape": list(hidden.shape),
+        "files": [f"{a.stem}.npz", f"{a.stem}.json"],
+        "errors": [],
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
-    replay = sub.add_parser("replay", help="reload a capture and print its integrity check")
+    replay = sub.add_parser(
+        "replay", help="reload a capture and print its integrity check"
+    )
     replay.add_argument("--input", required=True, type=Path)
     replay.add_argument("--output", type=Path)
 
@@ -126,8 +137,10 @@ def main() -> int:
             "errors": errors,
         }
         if args.output:
-            args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n",
-                                   encoding="utf-8")
+            args.output.write_text(
+                json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
             print(f"Wrote {args.output}")
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 1 if errors else 0
@@ -135,8 +148,10 @@ def main() -> int:
     if args.command == "compare":
         result = compare(args.a, args.b)
         if args.output:
-            args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n",
-                                   encoding="utf-8")
+            args.output.write_text(
+                json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
             print(f"Wrote {args.output}")
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0 if not result["errors"] else 1

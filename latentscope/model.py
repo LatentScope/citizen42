@@ -17,7 +17,7 @@ def load_gpt2(
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    model = AutoModelForCausalLM.from_pretrained(model_name)
+    model: torch.nn.Module = AutoModelForCausalLM.from_pretrained(model_name)
     model.to(device)
     model.eval()
     return model, tokenizer

@@ -12,6 +12,12 @@ Include the affected revision, expected and observed behaviour, potential impact
 * The JSON manifest contains the input in plain text. Treat both files as sensitive, including copies made by export. Use a private directory and retain only what the experiment needs.
 * Prefer cached weights for offline work. Review dependency and model revisions before changing them. Do not load archives of unknown origin.
 
+== Dependency review
+
+Dependabot checks uv dependencies and GitHub Actions weekly. Review lockfile changes and verify action commit pins against upstream releases before merging.
+
+The `dependency-audit` job runs `uv audit --locked` on pull requests, pushes to `main` and weekly. Run the same command locally. It checks Python dependencies, not action code. Investigate findings, update the affected dependency and rerun the audit and tests before merging.
+
 == Supported versions
 
 The development branch is the review target. There is no maintained release series yet.

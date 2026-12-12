@@ -1,0 +1,23 @@
+= Capture integrity
+
+Start with a trusted, complete `sample.npz` and `sample.json` pair from `save_capture`.
+
+[source,shell]
+----
+.venv/bin/python scripts/verify_capture.py --record sample.npz
+.venv/bin/python scripts/verify_capture.py sample.npz
+----
+
+Both commands independently check the archive without pickle or model loading:
+finite float32 hidden states (layers, sequence, width), matching metadata,
+integer token IDs, token count, single-prompt provenance when present, and
+optional finite float32 final logits with shape, digest and argmax ID.
+
+`--record` exclusively creates `sample.sha256` with two SHA-256 lines
+(NPZ then JSON, lowercase hex, two spaces, basename, LF). It never replaces a baseline.
+Default verification is read-only and requires exact agreement, including filenames
+and JSON whitespace. Exit codes: 0 success, 1 invalid or missing data or I/O error,
+2 incorrect arguments. Investigate failures before recording a new pair under a fresh name.
+
+Keep a trusted copy of the baseline separately. Checksums cannot authenticate a pair
+if someone can also replace its baseline. Use local files that fit in memory.

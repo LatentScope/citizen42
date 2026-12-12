@@ -11,9 +11,8 @@ From the repository root, use Python 3.12. The first capture can download GPT-2 
 
 [source,shell]
 ----
-python3.12 -m venv .venv
+uv sync --python 3.12 --locked --extra dev
 . .venv/bin/activate
-python -m pip install -e '.[dev]'
 python -m latentscope.cli capture --text 'The capital of France is' --with-logits --output artifacts/example.npz
 python scripts/inspect_captures.py artifacts/example.npz
 ----
