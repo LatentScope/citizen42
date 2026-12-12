@@ -1,0 +1,11 @@
+= Verification
+
+Run from the repository root after installing the development dependencies.
+
+[source,shell]
+----
+python -m pytest -q -m 'not integration'
+HF_HUB_OFFLINE=1 python -m pytest -q
+----
+
+The first command excludes the real GPT-2 check. The second requires cached GPT-2 weights and tokenizer. File tests create synthetic arrays in temporary directories, not copies of research captures. They exercise mismatched token IDs, non-finite values, missing files and shape errors.

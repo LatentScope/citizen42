@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LatentScope — local capture</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 46rem; padding: 0 1rem; line-height: 1.5; }
+    h1 { font-size: 1.4rem; margin-bottom: .2rem; }
+    .status { font-size: .9rem; opacity: .75; margin: 0 0 1rem; }
+    label { display: block; margin: 1rem 0 .3rem; font-weight: 600; }
+    textarea, input, button { font: inherit; width: 100%; box-sizing: border-box; padding: .5rem; }
+    textarea { min-height: 5rem; }
+    button { margin-top: .75rem; cursor: pointer; }
+    #result { margin-top: 1rem; white-space: pre-wrap; font-size: .9rem; }
+    #result.error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>LatentScope</h1>
+  <p class="status" id="status">Checking local service…</p>
+
+  <label for="text">Text to capture</label>
+  <textarea id="text">The quick brown fox jumps over the lazy dog.</textarea>
+
+  <label for="model">Model (optional, defaults to LATENTSCOPE_MODEL)</label>
+  <input id="model" placeholder="openai-community/gpt2">
+
+  <button id="capture">Capture</button>
+
+  <div id="result" role="status" aria-live="polite"></div>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const resultEl = document.getElementById("result");
+    const button = document.getElementById("capture");
+
+    async function refreshHealth() {
+      try {
+        const response = await fetch("/api/health");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        statusEl.textContent = data.model_loaded
+          ? `Local service ready — model loaded: ${data.model}`
+          : "Local service ready — model not loaded yet (it loads on first capture)";
+      } catch (error) {
+        statusEl.textContent = `Local service not reachable: ${error.message}`;
+      }
+    }
+
+    button.addEventListener("click", async () => {
+      const text = document.getElementById("text").value;
+      const model = document.getElementById("model").value;
+      button.disabled = true;
+      resultEl.className = "";
+      resultEl.textContent = "Capturing…";
+      try {
+        const response = await fetch("/api/capture", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, model: model || undefined }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || `HTTP ${response.status}`);
+        resultEl.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        resultEl.className = "error";
+        resultEl.textContent = `Capture failed: ${error.message}`;
+      } finally {
+        button.disabled = false;
+        refreshHealth();
+      }
+    });
+
+    refreshHealth();
+  </script>
+</body>
+</html>

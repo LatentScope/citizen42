@@ -1,0 +1,7 @@
+= 0001: Keep tensors and provenance together as a file pair
+
+*Status:* Adopted for the research preview.
+
+Text-only arrays are difficult to inspect at model scale. A database would add a service to a single-machine experiment. Compressed NumPy archives preserve numerical arrays while a JSON sidecar lets a reviewer inspect provenance without loading the tensor.
+
+The trade-off is that a partial write or rename can separate the files. Validate dimensions and token IDs before comparison. Neither file alone is a complete experiment record.

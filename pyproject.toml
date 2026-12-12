@@ -1,0 +1,27 @@
+[project]
+name = "latentscope"
+version = "0.1.0"
+description = "Activation capture and scientific analysis for small language models"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.6",
+    "transformers>=4.40",
+    "numpy>=2.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: requires model download or network access",
+]
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["latentscope"]

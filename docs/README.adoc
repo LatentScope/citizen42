@@ -1,0 +1,9 @@
+= Field guide
+
+Start with the link:../README.adoc[first experiment]. Open the JSON file beside the archive and match token IDs to the middle axis of the tensor. Compare the same file with itself before changing the input: the maximum absolute difference should be zero.
+
+* link:architecture.adoc[How a capture is stored]
+* link:../scripts/README.adoc[Replay and analysis commands]
+* link:evidence.adoc[How to report a result]
+* link:adr/0001-capture-format.adoc[Decision: separate arrays and metadata]
+* link:roadmap.adoc[Research roadmap]

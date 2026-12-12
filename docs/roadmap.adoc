@@ -1,0 +1,7 @@
+= Research roadmap
+
+*Available:* Single-input capture, optional next-token scores, local browser and API, tensor inspection, comparison, export and descriptive statistics.
+
+*Next:* Pair two independent captures. Keep both token sequences and document alignment, especially when a word splits into multiple tokens. Reject ambiguous alignment rather than comparing positions silently.
+
+*Later:* Test activation patching with a preselected outcome, unchanged-input and random controls, held-out examples and negative results. Only then assess which visualisations help reproduce the findings.

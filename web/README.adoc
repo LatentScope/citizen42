@@ -1,0 +1,12 @@
+= Local capture page
+
+Run from the repository root with the environment active:
+
+[source,shell]
+----
+python -m uvicorn latentscope.api:app --host 127.0.0.1 --port 8000
+----
+
+Open http://127.0.0.1:8000/ and enter a short non-sensitive sentence. `GET /api/health` reports whether a model is loaded. `POST /api/capture` accepts a JSON object such as `{"text":"A quiet lake"}` and returns file locations, shape and token count.
+
+Set `LATENTSCOPE_CAPTURE_DIR` before starting the server to change the default `artifacts/captures` directory. Stop the server with Ctrl+C.

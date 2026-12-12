@@ -1,0 +1,16 @@
+= Working with saved captures
+
+Run these commands after the link:../README.adoc[first experiment]. Replay checks stored data; it does not rerun inference.
+
+[source,shell]
+----
+f=artifacts/example.npz
+python scripts/inspect_captures.py --json "$f"
+python scripts/replay_captures.py replay --input "$f"
+python scripts/replay_captures.py compare "$f" "$f"
+python scripts/replay_captures.py export --input "$f" --output-dir artifacts/export
+python scripts/activation_stats.py --input "$f" --output-dir artifacts/stats
+python scripts/verify_activation_stats.py --input "$f" --stats artifacts/stats/activation_stats.json
+----
+
+Self-comparison should give zero maximum absolute difference. Matching shapes alone do not establish token alignment. Legacy archives missing token IDs may replay with a warning; the manifest cannot independently verify itself.

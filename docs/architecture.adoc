@@ -1,0 +1,20 @@
+= Architecture and capture format
+
+The CLI and FastAPI share one Python capture function. The browser calls the API. Analysis tools read files rather than keeping the model in memory.
+
+----
+text → tokenizer → token IDs → model forward pass
+                                  ├─ hidden states → NPZ
+                                  ├─ optional final logits → NPZ
+                                  └─ metadata and tokens → JSON
+----
+
+== Invariants
+
+For a capture with S states, T token positions and H coordinates, `hidden_states` has shape `(S,T,H)`. State zero is the embedding output. The final state follows the model’s own normalisation convention. The tokenizer may truncate long input.
+
+The NPZ `token_ids` array has T entries. The JSON list must agree in length, value and order. The metadata fields `num_layers`, `seq_len` and `hidden_size` describe S, T and H. Here `num_layers` counts stored states, not transformer blocks.
+
+Optional `logits` has one score per vocabulary entry. The manifest includes its shape, SHA-256 digest of contiguous array bytes and the argmax ID in `next_token_ids`. A digest is not a signature. The `prompts` list records provenance, not additional forward passes.
+
+Reject non-finite states before analysis. Keep the two files together under the same stem. Record model revision and software versions separately for replication.

@@ -1,0 +1,17 @@
+= Security policy
+
+== Reporting a concern
+
+Contact a repository maintainer privately. Use GitHub’s private vulnerability reporting option if available. If no private channel is listed, request one without disclosing the issue. Do not post sensitive details in a public issue.
+
+Include the affected revision, expected and observed behaviour, potential impact and a minimal example using invented text. Omit raw captures, credentials and personal information. Maintainers should reproduce the problem, agree on a fix and coordinate disclosure with the reporter.
+
+== Local use
+
+* The API has no authentication. Bind it to loopback only. A request can select a model, trigger downloads and consume memory. Use trusted model identifiers and a dedicated environment.
+* The JSON manifest contains the input in plain text. Treat both files as sensitive, including copies made by export. Use a private directory and retain only what the experiment needs.
+* Prefer cached weights for offline work. Review dependency and model revisions before changing them. Do not load archives of unknown origin.
+
+== Supported versions
+
+The development branch is the review target. There is no maintained release series yet.

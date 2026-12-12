@@ -1,0 +1,12 @@
+= Contributing to LatentScope
+
+Start with a question someone else can reproduce. For a defect, include a small synthetic example, the command, expected result and actual result. Report sensitive issues through link:SECURITY.adoc[the security policy].
+
+== Preparing a change
+
+. Describe one behaviour and add a test that distinguishes it from the previous behaviour.
+. Run the link:tests/README.adoc[test suite]. State which checks ran and which required cached weights.
+. For a format change, explain how existing captures will load and include a malformed input. Update the link:docs/architecture.adoc[format notes].
+. Keep commits focused. Use a short imperative subject and explain why the change matters.
+
+A reviewer should be able to repeat the example without private data. For numerical changes, include tolerances and a counterexample. Separate measured results from interpretation.

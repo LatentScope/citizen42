@@ -1,0 +1,15 @@
+= Evidence standards
+
+A report starts with the question, model revision, input, settings, method and uncertainty. Record negative results and plausible alternative explanations.
+
+[cols="1,3"]
+|===
+|Measured |A stored activation or next-token score.
+|Derived |A statistic computed from named arrays with a specified formula.
+|Interpretation |A proposed reading of the observation, with alternatives.
+|Hypothesis |A prediction that could fail on a new input.
+|Simulated |Constructed data, such as a test fixture.
+|Experimentally validated |A claim supported within the stated controls and checked independently.
+|===
+
+For example, a layer norm can increase while the predicted token stays unchanged. Report the two observations separately. A causal account needs an intervention and control. A projection is a view of the data, not its original geometry.

@@ -1,0 +1,5 @@
+= Capture library
+
+`model.py` loads a tokenizer and causal language model in evaluation mode. `capture.py` converts a non-empty string into a `Capture`; `save_capture` and `load_capture` use the link:../docs/architecture.adoc[file pair].
+
+`cli.py` accepts `capture --text`, `--output`, `--model` and `--with-logits`. Choose a fresh `.npz` destination for each experiment to avoid overwriting a previous run. `api.py` loads weights on demand and replaces the cached pair when the requested model changes.
