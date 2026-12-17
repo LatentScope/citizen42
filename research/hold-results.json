@@ -1,0 +1,38 @@
+{
+  "evidence": "SIMULATED",
+  "policy": "nos-synthetic-v1",
+  "hold_at": 0.6,
+  "max_spread": 0.2,
+  "decisions": [
+    {
+      "case": "consistent_low",
+      "status": "PREVIEW_ONLY",
+      "reason": "below_demo_limits"
+    },
+    {
+      "case": "one_high",
+      "status": "HOLD",
+      "reason": "risk_signal"
+    },
+    {
+      "case": "disagreement",
+      "status": "HOLD",
+      "reason": "disagreement"
+    },
+    {
+      "case": "absent",
+      "status": "HOLD",
+      "reason": "incomplete_evidence"
+    },
+    {
+      "case": "shifted",
+      "status": "HOLD",
+      "reason": "unverified_context"
+    },
+    {
+      "case": "hard_rule",
+      "status": "HOLD",
+      "reason": "outside_action_allowlist"
+    }
+  ]
+}
