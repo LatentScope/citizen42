@@ -7,7 +7,7 @@ dependencies = [
     "torch>=2.6",
     "transformers>=4.40",
     "numpy>=2.0",
-    "fastapi>=0.110",
+    "fastapi>=0.168.1",
     "uvicorn>=0.29",
 ]
 
