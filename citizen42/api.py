@@ -8,6 +8,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
@@ -15,9 +16,12 @@ from pydantic import BaseModel, Field
 from .capture import capture, load_capture, save_capture  # noqa: F401 - preserve api.load_capture
 from .model import load_gpt2
 
-DEFAULT_MODEL = os.environ.get("LATENTSCOPE_MODEL", "openai-community/gpt2")
+DEFAULT_MODEL = os.environ.get("CITIZEN42_MODEL") or os.environ.get(
+    "LATENTSCOPE_MODEL", "openai-community/gpt2"
+)
 DEFAULT_CAPTURE_DIR = Path(
-    os.environ.get("LATENTSCOPE_CAPTURE_DIR", "artifacts/captures")
+    os.environ.get("CITIZEN42_CAPTURE_DIR")
+    or os.environ.get("LATENTSCOPE_CAPTURE_DIR", "artifacts/captures")
 )
 
 
@@ -57,7 +61,7 @@ class ModelState:
 
 state = ModelState()
 
-app = FastAPI(title="LatentScope", version="0.1.0")
+app = FastAPI(title="Citizen42", version="0.1.0")
 
 
 @app.get("/")
@@ -94,6 +98,29 @@ def capture_endpoint(request: CaptureRequest) -> JSONResponse:
         num_tokens=len(result.token_ids),
     )
     return JSONResponse(json.loads(payload.model_dump_json()))
+
+
+@app.get("/api/capture/{stem}/preview")
+def capture_preview(stem: str) -> JSONResponse:
+    """Return token labels and per-layer per-token L2 norms for a capture."""
+    npz_path = DEFAULT_CAPTURE_DIR / f"{stem}.npz"
+    manifest_path = DEFAULT_CAPTURE_DIR / f"{stem}.json"
+    if not npz_path.exists() or not manifest_path.exists():
+        raise HTTPException(status_code=404, detail="capture not found")
+    with np.load(npz_path) as data:
+        hidden = data["hidden_states"]
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    norms = np.linalg.norm(hidden, axis=2)
+    return JSONResponse(
+        {
+            "stem": stem,
+            "model_name": manifest["model_name"],
+            "text": manifest["text"],
+            "tokens": manifest["tokens"],
+            "shape": [int(v) for v in hidden.shape],
+            "norms": [[round(float(v), 3) for v in row] for row in norms],
+        }
+    )
 
 
 @app.get("/api/capture/{stem}")

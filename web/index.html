@@ -3,77 +3,284 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LatentScope — local capture</title>
+  <title>citizen42 — capture a model, inspect it</title>
   <style>
-    :root { color-scheme: light dark; }
-    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 46rem; padding: 0 1rem; line-height: 1.5; }
-    h1 { font-size: 1.4rem; margin-bottom: .2rem; }
-    .status { font-size: .9rem; opacity: .75; margin: 0 0 1rem; }
-    label { display: block; margin: 1rem 0 .3rem; font-weight: 600; }
-    textarea, input, button { font: inherit; width: 100%; box-sizing: border-box; padding: .5rem; }
-    textarea { min-height: 5rem; }
-    button { margin-top: .75rem; cursor: pointer; }
-    #result { margin-top: 1rem; white-space: pre-wrap; font-size: .9rem; }
-    #result.error { color: #b00020; }
+    :root {
+      --fg: #14161a;
+      --muted: #5b616e;
+      --line: #d8dbe1;
+      --card: #ffffff;
+      --accent: #2f5bd7;
+      --warn: #8a5a00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #e8eaed; --muted: #a2a8b4; --line: #333844; --card: #1b1e24; --accent: #7fa2ff; --warn: #e0b45c; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      color: var(--fg);
+      background: var(--card);
+      line-height: 1.55;
+    }
+    main { max-width: 62rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 .4rem; letter-spacing: -.01em; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+    .lede { color: var(--muted); font-size: 1.05rem; margin: 0 0 1.25rem; }
+    .bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0 0 1.25rem; }
+    .pill { font-size: .8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .6rem; }
+    .pill.ok { color: #14532d; border-color: #86b89a; }
+    .pill.bad { color: #8a1c1c; border-color: #d39a9a; }
+    label { display: block; font-size: .85rem; font-weight: 600; margin: 0 0 .3rem; }
+    textarea, input {
+      width: 100%; font: inherit; font-size: .95rem; color: var(--fg);
+      background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: .6rem .7rem;
+    }
+    textarea { min-height: 5.5rem; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 14rem; gap: .75rem; align-items: end; }
+    @media (max-width: 34rem) { .row { grid-template-columns: 1fr; } }
+    button {
+      font: inherit; font-weight: 600; cursor: pointer; color: #fff; background: var(--accent);
+      border: 0; border-radius: 8px; padding: .65rem 1.1rem;
+    }
+    button:disabled { opacity: .55; cursor: progress; }
+    .status { font-size: .85rem; color: var(--muted); margin: .75rem 0 0; }
+    .status.error { color: #b3261e; }
+    section { margin-top: 2rem; }
+    .tokens { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 1rem; }
+    .token {
+      font: 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+      border: 1px solid var(--line); border-radius: 6px; padding: .35rem .45rem; background: transparent;
+      cursor: pointer; text-align: left; color: var(--fg);
+    }
+    .token:hover, .token:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .token.active { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: var(--accent); }
+    .token b { font-weight: 700; opacity: .6; margin-right: .2rem; }
+    canvas { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; background: transparent; }
+    .caption { font-size: .8rem; color: var(--muted); margin: .5rem 0 0; }
+    .detail { font-size: .9rem; margin: .5rem 0 0; min-height: 1.5em; }
+    .note { font-size: .85rem; color: var(--muted); border-left: 3px solid var(--line); padding: .25rem 0 .25rem .75rem; margin: 1rem 0 0; }
+    .warn { color: var(--warn); }
+    code { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    ol, ul { padding-left: 1.2rem; }
+    li { margin: .25rem 0; }
+    a { color: var(--accent); }
   </style>
 </head>
 <body>
-  <h1>LatentScope</h1>
-  <p class="status" id="status">Checking local service…</p>
+<main>
+  <h1>citizen42</h1>
+  <p class="lede">Capture a small language model's internal states, then inspect them one token and one layer at a time.</p>
+  <div class="bar">
+    <span class="pill" id="health">checking local service…</span>
+    <span class="pill" id="meta"></span>
+  </div>
 
   <label for="text">Text to capture</label>
-  <textarea id="text">The quick brown fox jumps over the lazy dog.</textarea>
+  <textarea id="text">The cat sat on the mat because the room was warm.</textarea>
+  <div class="row" style="margin-top:.75rem">
+    <div>
+      <label for="model">Model (optional)</label>
+      <input id="model" placeholder="openai-community/gpt2" autocomplete="off">
+    </div>
+    <button id="capture" type="button">Capture</button>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
 
-  <label for="model">Model (optional, defaults to LATENTSCOPE_MODEL)</label>
-  <input id="model" placeholder="openai-community/gpt2">
+  <section id="result" hidden>
+    <h2>Tokens</h2>
+    <div class="tokens" id="tokens"></div>
+    <p class="detail" id="detail">Click a token to see its activation norm per layer.</p>
 
-  <button id="capture">Capture</button>
+    <h2>Residual-stream norm by layer</h2>
+    <canvas id="heat" height="260"></canvas>
+    <p class="caption">Each row is one layer; each column is one token. Darker means a larger vector length, not a larger or more important contribution.</p>
 
-  <div id="result" role="status" aria-live="polite"></div>
+    <div class="note">
+      <b>What this shows.</b> The capture holds the residual stream at every layer: the embedding plus the output of each transformer block.
+      The heatmap is the length of that vector at each position.
+      <b>What it does not show.</b> It does not explain the model's answer, and it does not show attention or causality.
+      Layer 0 is the embedding; later rows are after each block.
+    </div>
+  </section>
 
-  <script>
-    const statusEl = document.getElementById("status");
-    const resultEl = document.getElementById("result");
-    const button = document.getElementById("capture");
+  <section id="how">
+    <h2>How to try it</h2>
+    <ol>
+      <li>Start the local service: <code>uv run --no-sync python -m uvicorn citizen42.api:app --host 127.0.0.1 --port 8000</code></li>
+      <li>Open this page, or <a href="/">the service root</a>.</li>
+      <li>Type a sentence and press <b>Capture</b>. The first call loads the model weights; later calls are fast.</li>
+      <li>The capture is saved under <code>artifacts/captures/</code> as an NPZ plus a JSON manifest with hashes and metadata.</li>
+    </ol>
+    <p class="note warn">Weights download on first use unless the model is already cached. The demo needs a local model; it does not call any external service.</p>
+  </section>
+</main>
 
-    async function refreshHealth() {
-      try {
-        const response = await fetch("/api/health");
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-        statusEl.textContent = data.model_loaded
-          ? `Local service ready — model loaded: ${data.model}`
-          : "Local service ready — model not loaded yet (it loads on first capture)";
-      } catch (error) {
-        statusEl.textContent = `Local service not reachable: ${error.message}`;
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const health = $("health"), meta = $("meta"), status = $("status");
+  const result = $("result"), tokensEl = $("tokens"), detail = $("detail");
+  const canvas = $("heat"), ctx = canvas.getContext("2d");
+
+  let preview = null;
+  let selected = -1;
+
+  function setStatus(msg, isError) {
+    status.textContent = msg;
+    status.classList.toggle("error", Boolean(isError));
+  }
+
+  async function checkHealth() {
+    try {
+      const r = await fetch("/api/health");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      health.textContent = d.model_loaded ? "service ready · model loaded" : "service ready · model loads on first capture";
+      health.classList.add("ok");
+      meta.textContent = d.model || "";
+    } catch (e) {
+      health.textContent = "service not reachable";
+      health.classList.remove("ok");
+      health.classList.add("bad");
+      meta.textContent = "";
+    }
+  }
+
+  function drawHeatmap() {
+    if (!preview) return;
+    const layers = preview.shape[0];
+    const toks = preview.shape[1];
+    const dpr = window.devicePixelRatio || 1;
+    const cssW = canvas.clientWidth || 640;
+    const cssH = 260;
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    canvas.style.height = cssH + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    const padL = 52, padT = 12, padB = 22, padR = 8;
+    const plotW = cssW - padL - padR;
+    const plotH = cssH - padT - padB;
+
+    let max = 0;
+    for (const row of preview.norms) for (const v of row) if (v > max) max = v;
+    max = max || 1;
+
+    const cellW = plotW / toks;
+    const cellH = plotH / layers;
+
+    const style = getComputedStyle(document.documentElement);
+    const line = style.getPropertyValue("--line") || "#ccc";
+    const muted = style.getPropertyValue("--muted") || "#666";
+
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + plotH);
+    ctx.stroke();
+
+    ctx.fillStyle = muted;
+    ctx.font = "11px ui-monospace, monospace";
+    ctx.textAlign = "right";
+    ctx.fillText(max.toFixed(1), padL - 6, padT + 10);
+    ctx.fillText("0", padL - 6, padT + plotH);
+    ctx.textAlign = "left";
+    ctx.fillText("layer 0", 4, padT + 10);
+    ctx.fillText("layer " + (layers - 1), 4, padT + plotH);
+
+    for (let l = 0; l < layers; l++) {
+      for (let t = 0; t < toks; t++) {
+        const f = preview.norms[l][t] / max;
+        const r = Math.round(47 + 208 * f);
+        const g = Math.round(91 + 140 * f);
+        const b = Math.round(215 - 190 * f);
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.fillRect(padL + t * cellW, padT + l * cellH, Math.ceil(cellW), Math.ceil(cellH));
+        ctx.strokeStyle = "rgba(0,0,0,0.08)";
+        ctx.strokeRect(padL + t * cellW, padT + l * cellH, cellW, cellH);
       }
     }
 
-    button.addEventListener("click", async () => {
-      const text = document.getElementById("text").value;
-      const model = document.getElementById("model").value;
-      button.disabled = true;
-      resultEl.className = "";
-      resultEl.textContent = "Capturing…";
-      try {
-        const response = await fetch("/api/capture", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text, model: model || undefined }),
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.detail || `HTTP ${response.status}`);
-        resultEl.textContent = JSON.stringify(data, null, 2);
-      } catch (error) {
-        resultEl.className = "error";
-        resultEl.textContent = `Capture failed: ${error.message}`;
-      } finally {
-        button.disabled = false;
-        refreshHealth();
-      }
-    });
+    if (selected >= 0 && selected < toks) {
+      ctx.strokeStyle = style.getPropertyValue("--fg") || "#000";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(padL + selected * cellW + 1, padT + 1, cellW - 2, plotH - 2);
+    }
+  }
 
-    refreshHealth();
-  </script>
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function renderTokens() {
+    tokensEl.textContent = "";
+    if (!preview) return;
+    preview.tokens.forEach((tok, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "token" + (i === selected ? " active" : "");
+      b.innerHTML = `<b>${i}</b>${escapeHtml(tok)}`;
+      b.title = `token ${i}: ${tok}`;
+      b.addEventListener("click", () => {
+        selected = i;
+        [...tokensEl.children].forEach((el, j) => el.classList.toggle("active", j === i));
+        drawHeatmap();
+        detail.textContent = `Token ${i} “${tok}” — ${preview.norms.map((v, l) => `L${l}: ${v[i].toFixed(2)}`).join(" · ")}`;
+      });
+      tokensEl.appendChild(b);
+    });
+    detail.textContent = "Click a token to see its activation norm per layer.";
+  }
+
+  function stemFrom(output) {
+    const m = String(output).match(/(capture-\d+)\.npz$/);
+    return m ? m[1] : "";
+  }
+
+  async function capture() {
+    const text = $("text").value.trim();
+    const model = $("model").value.trim();
+    if (!text) { setStatus("Type some text first.", true); return; }
+    const btn = $("capture");
+    btn.disabled = true;
+    setStatus("Capturing… (first call may load model weights)");
+    result.hidden = true;
+    try {
+      const r = await fetch("/api/capture", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, model: model || undefined }),
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.detail || "HTTP " + r.status);
+      setStatus(`Captured ${data.num_tokens} tokens · shape ${data.shape.join(" × ")} · saved to ${data.output}`);
+      const stem = stemFrom(data.output);
+      const p = await fetch(`/api/capture/${stem}/preview`);
+      if (!p.ok) throw new Error("preview HTTP " + p.status);
+      preview = await p.json();
+      renderTokens();
+      drawHeatmap();
+      result.hidden = false;
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      setStatus("Capture failed: " + e.message, true);
+    } finally {
+      btn.disabled = false;
+      checkHealth();
+    }
+  }
+
+  $("capture").addEventListener("click", capture);
+  $("text").addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") capture();
+  });
+  window.addEventListener("resize", drawHeatmap);
+  checkHealth();
+})();
+</script>
 </body>
 </html>

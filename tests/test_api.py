@@ -113,4 +113,21 @@ def test_captures_list_grows_after_capture(client: TestClient) -> None:
 def test_index_serves_page(client: TestClient) -> None:
     response = client.get("/")
     assert response.status_code == 200
-    assert "LatentScope" in response.text
+    assert "citizen42" in response.text
+    assert "Residual-stream norm by layer" in response.text
+
+
+def test_capture_preview_returns_norms(client: TestClient) -> None:
+    captured = client.post("/api/capture", json={"text": "first text"}).json()
+    stem = captured["output"].rstrip("/").split("/")[-1].removesuffix(".npz")
+    response = client.get(f"/api/capture/{stem}/preview")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["shape"][1] == len(data["tokens"])
+    assert data["shape"][0] == len(data["norms"])
+    assert data["shape"][1] == len(data["norms"][0])
+    assert all(len(row) == data["shape"][1] for row in data["norms"])
+
+
+def test_capture_preview_missing(client: TestClient) -> None:
+    assert client.get("/api/capture/does-not-exist/preview").status_code == 404
