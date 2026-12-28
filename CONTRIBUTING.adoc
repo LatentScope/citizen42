@@ -1,4 +1,4 @@
-= Contributing to LatentScope
+= Contributing to citizen42
 
 Start with a question someone else can reproduce. For a defect, include a small synthetic example, the command, expected result and actual result. Report sensitive issues through link:SECURITY.adoc[the security policy].
 

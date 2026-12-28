@@ -1,7 +1,7 @@
-= LatentScope
+= citizen42
 
 Capture a transformer’s hidden states, then inspect them one token and one layer at a time.
-LatentScope is a local research tool for people studying how language models compute predictions.
+citizen42 is a local research tool for people studying how language models compute predictions.
 
 link:docs/README.adoc[Field guide] · link:docs/architecture.adoc[Architecture] · link:CONTRIBUTING.adoc[Contributing] · link:SECURITY.adoc[Security]
 
