@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: '3.12'
           version: '0.11.15'
+      - run: uv lock --check
       - run: uv sync --locked --extra dev
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync ruff format --check .
