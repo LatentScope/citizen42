@@ -2,7 +2,7 @@
 
 [Hermes instructions](Hermes.md) · [Capture and mapping](../docs/North-of-Seven.md) · [Safety requirements](../docs/Engineering.md) · [Study protocol](../docs/Safety-Protocol.md)
 
-The Fractal Geometry of Intelligence — An investigation into the emergence, organisation and recurrence of structure within artificial neural networks.
+**Mapping AI Behaviour** · Can changes inside a model warn us before it takes a harmful action?
 
 This file is the canonical board in GitHub and Obsidian. Move each card once, keeping its ID. Limit active work to one engineering card and one independent research card. Move a card to Ready only when prerequisites have evidence. Record the owner, branch and date when starting. Record a blocker and next action under Blocked. Review needs a PR and test results. Done requires a merged change or reviewed research decision, including null findings.
 

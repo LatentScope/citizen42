@@ -16,4 +16,4 @@ Audit latentscope/capture.py, latentscope/model.py, scripts/verify_capture.py an
 
 ## Research boundaries
 
-Keep the prototypes in research/ separate from production code. Simulations demonstrate mechanics only. Do not force data into fractal silhouettes, use future tokens to predict earlier behaviour or infer harm from an activation alone. Use synthetic data locally. Keep all control and steering trials isolated and disabled by default. Never grant the model real tools or payment authority. Obtain separate approval for E14. Do not change funding details or publish private material.
+Keep the prototypes in research/ separate from production code. Simulations demonstrate mechanics only. Do not force data into a predetermined shape, use future tokens to predict earlier behaviour or infer harm from an activation alone. Use synthetic data locally. Keep all control and steering trials isolated and disabled by default. Never grant the model real tools or payment authority. Obtain separate approval for E14. Do not change funding details or publish private material.

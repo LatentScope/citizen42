@@ -38,11 +38,11 @@ flowchart TD
     H --> I
 ```
 
-## The Fractal Geometry of Intelligence
+## Mapping AI Behaviour
 
-*An investigation into the emergence, organisation and recurrence of structure within artificial neural networks.*
+Suppose one agent passes on “wait until the result is confirmed” as “do not report the result”. Once confirmation arrives, does the next agent tell the team? A proposed test would compare the original instruction with the handoff and record the first point where the action changes.
 
-The fractal maps remain a separate scientific question. Compare the same early-warning model with and without original-space geometry features on untouched families. Keep the extra complexity only if it improves held-out decisions within a declared cost budget. Neither a striking image nor a behavioural preference score is evidence of dangerous intent.
+Would measuring activity inside the model give us an earlier warning than reading the messages alone? Test the same predictor with and without measurements from the original activation vectors. Use new scenario families and set the cost limit in advance. Keep the extra measurements only if they improve decisions within that limit. Neither a map nor a preference score establishes intent.
 
 ## Claim register
 

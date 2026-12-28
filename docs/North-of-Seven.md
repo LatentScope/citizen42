@@ -1,8 +1,8 @@
 # North of Seven · Execution roadmap
 
-**The Fractal Geometry of Intelligence**
+**Mapping AI Behaviour**
 
-*An investigation into the emergence, organisation and recurrence of structure within artificial neural networks.*
+When we change one word in a question, what changes inside the model? We compare its internal activity with its answers to test whether we can spot a harmful action before it happens.
 
 Working plan for the Neural Observatory System. Baseline reviewed at [3e88d59](https://github.com/LatentScope/latentscope/commit/3e88d5952f383f979b1f0a16ec9af32e0d087537). Read alongside [the original roadmap](https://github.com/LatentScope/latentscope/blob/main/docs/roadmap.adoc) and [evidence standards](https://github.com/LatentScope/latentscope/blob/main/docs/evidence.adoc).
 
@@ -83,4 +83,4 @@ Run `make check`, `HF_HOME=$(mktemp -d) make test` and, with cached weights, `HF
 
 - [Goldfarb-Tarrant et al. (2021), Intrinsic Bias Metrics Do Not Correlate with Application Bias](https://aclanthology.org/2021.acl-long.150/) motivates independent task validation.
 - [Parrish et al. (2022), BBQ](https://aclanthology.org/2022.findings-acl.165/) illustrates context-sensitive evaluation. Adapting the task to GPT-2 requires validation.
-- [Ansuini et al. (2019), Intrinsic dimension of data representations in deep neural networks](https://arxiv.org/abs/1905.12784) provides background on dimensionality. It does not establish fractality in language models.
+- [Ansuini et al. (2019), Intrinsic dimension of data representations in deep neural networks](https://arxiv.org/abs/1905.12784) provides background on dimensionality. It does not establish that the same patterns recur at different scales in language models.
