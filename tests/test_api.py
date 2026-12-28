@@ -13,7 +13,7 @@ import pytest
 import torch
 from fastapi.testclient import TestClient
 
-from latentscope import api
+from citizen42 import api
 
 
 class FakeModel:

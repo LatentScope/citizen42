@@ -10,7 +10,7 @@ from .model import load_gpt2
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="latentscope")
+    parser = argparse.ArgumentParser(prog="citizen42")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     capture_parser = subparsers.add_parser(

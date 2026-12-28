@@ -68,6 +68,8 @@ def capture(
     if with_logits:
         if getattr(outputs, "logits", None) is None:
             raise ValueError("model returned no logits; it may not have an LM head")
+        if outputs.logits.ndim != 3 or outputs.logits.shape[:2] != input_ids.shape:
+            raise ValueError("logits must cover every input position")
         logits_arr = outputs.logits[0, -1].float().cpu().numpy()
         next_ids = [int(np.argmax(logits_arr))]
 
@@ -76,15 +78,30 @@ def capture(
         or getattr(model.config, "_name_or_path", None)
         or "model"
     )
+    parameter = next(model.parameters())
     metadata = {
+        "provenance_version": 1,
         "model_name": model_name,
+        "model_revision": getattr(
+            model, "_citizen42_revision", getattr(model.config, "_commit_hash", None)
+        ),
+        "tokenizer_name": getattr(tokenizer, "name_or_path", None),
+        "tokenizer_revision": getattr(
+            tokenizer,
+            "_citizen42_revision",
+            getattr(tokenizer, "_commit_hash", None)
+            or (getattr(tokenizer, "init_kwargs", None) or {}).get("_commit_hash"),
+        ),
         "num_layers": int(hidden_states.shape[0]),
         "seq_len": int(hidden_states.shape[1]),
         "hidden_size": int(hidden_states.shape[2]),
-        "dtype": str(next(model.parameters()).dtype),
-        "device": str(next(model.parameters()).device),
+        "dtype": str(parameter.dtype),
+        "device": str(parameter.device),
         "logits": with_logits,
     }
+    if with_logits:
+        metadata["logits_source"] = "outputs.logits"
+        metadata["logits_position"] = len(ids) - 1
 
     return Capture(
         model_name=str(model_name),

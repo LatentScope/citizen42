@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from latentscope.capture import Capture, save_capture
+from citizen42.capture import Capture, save_capture
 
 
 @pytest.fixture

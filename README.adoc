@@ -13,7 +13,7 @@ From the repository root, use Python 3.12. The first capture can download GPT-2 
 ----
 uv sync --python 3.12 --locked --extra dev
 . .venv/bin/activate
-python -m latentscope.cli capture --text 'The capital of France is' --with-logits --output artifacts/example.npz
+python -m citizen42.cli capture --text 'The capital of France is' --with-logits --output artifacts/example.npz
 python scripts/inspect_captures.py artifacts/example.npz
 ----
 
@@ -23,7 +23,7 @@ Look for `13 × 5 × 768`: the embedding output and twelve subsequent states, fi
 
 [cols="1,3"]
 |===
-|link:latentscope/README.adoc[Core] |Tokenisation, inference, storage and local API
+|link:citizen42/README.adoc[Core] |Tokenisation, inference, storage and local API
 |link:web/README.adoc[Browser] |Capture text through a local form
 |link:scripts/README.adoc[Analysis] |Validate, compare, export and cross-check statistics
 |link:tests/README.adoc[Tests] |Synthetic fixtures and a real GPT-2 integration check
