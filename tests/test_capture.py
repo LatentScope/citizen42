@@ -5,7 +5,7 @@ import pytest
 import torch
 from transformers import GPT2Config, GPT2LMHeadModel
 
-from latentscope.capture import capture, load_capture, save_capture
+from citizen42.capture import capture, load_capture, save_capture
 
 
 @pytest.fixture(scope="module")

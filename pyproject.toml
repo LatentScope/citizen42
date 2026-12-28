@@ -1,5 +1,5 @@
 [project]
-name = "latentscope"
+name = "citizen42"
 version = "0.1.0"
 description = "Activation capture and scientific analysis for small language models"
 requires-python = ">=3.12"
@@ -42,4 +42,4 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["latentscope"]
+packages = ["citizen42"]

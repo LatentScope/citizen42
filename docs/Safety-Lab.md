@@ -17,7 +17,7 @@ Imagine a dispatch assistant drafting a message when permission was never grante
 
 | Workstream | Next deliverable | Decision |
 |---|---|---|
-| Capture | Complete the [existing roadmap](https://github.com/LatentScope/latentscope/blob/main/docs/North-of-Seven.md) and review E07 | Can an independent reviewer reconstruct a measurement? |
+| Capture | Complete the [existing roadmap](https://github.com/LatentScope/citizen42/blob/main/docs/North-of-Seven.md) and review E07 | Can an independent reviewer reconstruct a measurement? |
 | Research | Freeze the [study protocol](Safety-Protocol.md), outcomes and controls | Are labels independent and available only at evaluation time? |
 | Safety engineering | Prepare the [E08–E15 backlog, incident procedure and study cards](Engineering.md) | Does an independent controller mediate every simulated effect? |
 | Public benefit | Review [support terms](Support.md) and share reproducible aggregate results, including failures | Is every public claim backed by an experiment? |

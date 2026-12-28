@@ -21,5 +21,5 @@ jobs:
       - run: uv sync --locked --extra dev
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync ruff format --check .
-      - run: uv run --no-sync mypy latentscope
-      - run: HF_HUB_OFFLINE=1 uv run --no-sync pytest -m 'not integration' --cov=latentscope --cov=scripts --cov-report=term-missing
+      - run: uv run --no-sync mypy citizen42
+      - run: HF_HUB_OFFLINE=1 uv run --no-sync pytest -m 'not integration' --cov=citizen42 --cov=scripts --cov-report=term-missing

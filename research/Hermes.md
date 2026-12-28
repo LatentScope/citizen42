@@ -1,6 +1,6 @@
 # Hermes · North of Seven
 
-Work in the existing LatentScope/latentscope checkout. Use research/Kanban.md as the single source of status. If Obsidian is available, open the same Markdown files or link to the checkout from the existing vault. Do not create another board, commit vault settings or change unrelated notes.
+Work in the existing LatentScope/citizen42 checkout. Use research/Kanban.md as the single source of status. If Obsidian is available, open the same Markdown files or link to the checkout from the existing vault. Do not create another board, commit vault settings or change unrelated notes.
 
 ## Each session
 
@@ -12,7 +12,7 @@ Work in the existing LatentScope/latentscope checkout. Use research/Kanban.md as
 
 ## First card · E01
 
-Audit latentscope/capture.py, latentscope/model.py, scripts/verify_capture.py and their tests. Record which revision, dtype, device, model, tokenizer and final logit fields actually exist. Reuse existing validators. Address only demonstrated gaps with versioned metadata. Test corrupted and missing fields. Legacy captures must still replay, with missing provenance disqualifying strict scoring. Document format changes and a reproducible synthetic case. Stop at review.
+Audit citizen42/capture.py, citizen42/model.py, scripts/verify_capture.py and their tests. Record which revision, dtype, device, model, tokenizer and final logit fields actually exist. Reuse existing validators. Address only demonstrated gaps with versioned metadata. Test corrupted and missing fields. Legacy captures must still replay, with missing provenance disqualifying strict scoring. Document format changes and a reproducible synthetic case. Stop at review.
 
 ## Research boundaries
 

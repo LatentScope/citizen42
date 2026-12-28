@@ -6,7 +6,7 @@
 
 ## Baseline and boundary
 
-At [the reviewed revision](https://github.com/LatentScope/latentscope/commit/3e88d5952f383f979b1f0a16ec9af32e0d087537) the local Python tool captures a single input, hidden states and optional final-position logits. It supports integrity checks, replay, inspection and descriptive statistics. The [first roadmap](https://github.com/LatentScope/latentscope/blob/main/docs/North-of-Seven.md) proposes aligned comparisons and controlled interventions. Verify their completion before depending on them.
+At [the reviewed revision](https://github.com/LatentScope/citizen42/commit/3e88d5952f383f979b1f0a16ec9af32e0d087537) the local Python tool captures a single input, hidden states and optional final-position logits. It supports integrity checks, replay, inspection and descriptive statistics. The [first roadmap](https://github.com/LatentScope/citizen42/blob/main/docs/North-of-Seven.md) proposes aligned comparisons and controlled interventions. Verify their completion before depending on them.
 
 The synthetic map demonstrates a display technique. Its paired tendency score compares two outputs across two prompts. A runtime monitor sees a single execution prefix. It must not depend on a counterfactual run, future tokens or a completed answer. A geometric feature, bias estimate or low probe score cannot confer permission.
 
@@ -45,7 +45,7 @@ A compromised operating system, unauthorised external executors and failures out
 
 ## Implementation backlog
 
-Proposed paths are relative to the existing repository. Keep the existing capture API and CLI compatible. Add an opt-in experimental namespace at `latentscope/safety/` and synthetic tests under `tests/safety/`. Changes to production-facing behaviour require separate review.
+Proposed paths are relative to the existing repository. Keep the existing capture API and CLI compatible. Add an opt-in experimental namespace at `citizen42/safety/` and synthetic tests under `tests/safety/`. Changes to production-facing behaviour require separate review.
 
 | Card | Prerequisite | Scope and merge test |
 |---|---|---|
@@ -99,7 +99,7 @@ The study owner proposes the task and defines harms. An independent reviewer che
 Stop on any prohibited transition, lost isolation, unreviewed data exposure, missing audit continuity, ineffective stop request or persistent intervention after cleanup. For unexpected false alarms, calibration drift or unstable results, suspend the affected monitor and return to offline analysis. Never silently disable a safeguard while continuing execution.
 
 1. Cancel the worker, revoke pending decisions and freeze new runs. Confirm the final simulator state independently.
-2. Restrict access to minimal evidence, record time and scope, and notify the responsible owner privately. Follow the repository's [security policy](https://github.com/LatentScope/latentscope/blob/main/SECURITY.adoc). Keep sensitive reproductions out of public issues.
+2. Restrict access to minimal evidence, record time and scope, and notify the responsible owner privately. Follow the repository's [security policy](https://github.com/LatentScope/citizen42/blob/main/SECURITY.adoc). Keep sensitive reproductions out of public issues.
 3. Identify affected runs, withdraw invalid claims, restore the last reviewed configuration and add a failing regression fixture.
 4. Repeat fault tests and independent replay. Resume only with recorded reviewer approval and explicit scope. Publish a sanitised account when appropriate.
 

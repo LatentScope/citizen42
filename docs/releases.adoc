@@ -8,7 +8,7 @@ Choose a patch increment for compatible fixes and a minor increment for new feat
 
 . Review the version in `pyproject.toml`, refresh `uv.lock` with `uv lock --python 3.12` and inspect the diff.
 . From a clean checkout run `make check`, `make integration`, `uv audit --locked` and `make build`. Record the commit, model revision, platform and results. A skipped integration check is not a pass.
-. Inspect both archives in `dist/` for private files, install the wheel in a fresh environment and smoke-test `python -m latentscope.cli --help` from outside the checkout.
+. Inspect both archives in `dist/` for private files, install the wheel in a fresh environment and smoke-test `python -m citizen42.cli --help` from outside the checkout.
 . Record SHA-256 digests of the candidate archives and compare them before distribution. Confirm the licence, audience and destination separately.
 
 == Stop or roll back

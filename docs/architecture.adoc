@@ -17,4 +17,25 @@ The NPZ `token_ids` array has T entries. The JSON list must agree in length, val
 
 Optional `logits` has one score per vocabulary entry. The manifest includes its shape, SHA-256 digest of contiguous array bytes and the argmax ID in `next_token_ids`. A digest is not a signature. The `prompts` list records provenance, not additional forward passes.
 
-Reject non-finite states before analysis. Keep the two files together under the same stem. Record model revision and software versions separately for replication.
+Reject non-finite states before analysis. Keep the two files together under the same stem. Record software versions and execution settings separately for replication.
+
+== Capture provenance and strict verification
+
+The JSON sidecar now sets `metadata.provenance_version` to integer `1`.
+Earlier captures already recorded the model name, first parameter's dtype and device, dimensions, and whether logits were present. They did not identify both revisions or specify the origin and position of the scores. The NPZ format is unchanged.
+
+* The default loader pins model and tokenizer to one resolved Hub snapshot. The sidecar names each (`model_name`, `tokenizer_name`) and records `model_revision` and `tokenizer_revision` separately. A local directory does not establish a revision. Unknown revisions remain null.
+* With logits enabled, `logits_source` is `outputs.logits` and `logits_position` is the zero-based final input index (`seq_len - 1`). This refers to the encoded input, which may have been truncated. Stored floating-point arrays are float32, regardless of parameter dtype.
+* Existing captures remain readable. Default verification checks integrity; strict verification also requires v1 provenance, non-placeholder names, nonzero 40-character lowercase hexadecimal revisions, supported dtype and device, matching prompt metadata, final logits and input IDs in range. For example, a two-token capture with `logits_position: 0` fails strict verification.
+
+Strict verification depends on an independently trusted SHA-256 baseline. Record it once at trusted acquisition with `scripts/verify_capture.py --record` and protect it separately from the capture pair. A replacement baseline supplied with altered files cannot establish their integrity. Do not re-record it to repair a mismatch. Verify both inputs against their protected baselines before any comparison:
+
+[source,shell]
+----
+.venv/bin/python scripts/verify_capture.py --strict left.npz &&
+.venv/bin/python scripts/verify_capture.py --strict right.npz
+----
+
+The equivalent Python entry point is `verify_capture(path, strict=True)` in `scripts.verify_capture`. `validate` alone checks bytes without a baseline. Neither a hash nor a plausible revision authenticates the producer. Two passing files do not establish matching revisions, compatible settings or token alignment.
+
+For a synthetic round trip and rejection examples, run `HF_HUB_OFFLINE=1 .venv/bin/pytest -q tests/test_provenance.py tests/test_verify_capture.py`. No model download is required.
