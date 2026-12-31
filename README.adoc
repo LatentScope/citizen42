@@ -32,4 +32,6 @@ Look for `13 × 5 × 768`: the embedding output and twelve subsequent states, fi
 
 *Research preview.* One capture represents one input. A difference between tensors is not evidence that a particular layer caused a prediction. See link:docs/evidence.adoc[Evidence standards].
 
-No project licence has been selected. Model weights are not included.
+The code and accompanying documentation are available under the link:LICENSE[MIT licence]. Model weights are not included. Third-party dependencies and models retain their own licences.
+
+link:docs/Support.md[Support North of Seven]
